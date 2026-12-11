@@ -828,6 +828,14 @@ public class HomeActivity extends Activity {
             });
         }
 
+        LinearLayout back = new LinearLayout(this);
+        addAction(back, "Вернуть как было…", () -> {
+            if (Adb.known(this)) confirmUninstallAll();
+            else Toast.makeText(this, "Нужна «Оптимизация» → «Подключить». Или: Настройки ТВ → Приложения → Slauncher → Удалить",
+                    Toast.LENGTH_LONG).show();
+        });
+        section(p, "Вернуть как было", "Отменит всё, что Slauncher менял в телевизоре, и удалит его.", back);
+
         LinearLayout ha = new LinearLayout(this);
         addAction(ha, "Настроить с телефона", this::openHaSetup);
         if (!HaConfig.url(this).isEmpty()) {
@@ -1133,7 +1141,7 @@ public class HomeActivity extends Activity {
     private void confirmUninstallAll() {
         Panel p = new Panel(this, "Вернуть как было?", "Ищу самую первую резервную копию…");
         LinearLayout row = new LinearLayout(this);
-        View cancel = addAction(row, "Отмена", this::openComfort);
+        View cancel = addAction(row, "Отмена", () -> openAppSettings(true));
         p.body.addView(row);
         showPanel(p, cancel);
         bg(p, null, () -> Optimizer.listBackups(this), list -> {
@@ -1143,7 +1151,7 @@ public class HomeActivity extends Activity {
                     + (optState != null && Optimizer.homeOff(this, optState) ? "включится " + Optimizer.homeName(this, optState) + ", " : "")
                     + (first != null ? "приложения — как в самой первой копии (" + Optimizer.pretty(first) + "), " : "")
                     + "уберутся разрешения и заставка Slauncher, затем он удалится. Резервные копии останутся в памяти ТВ.");
-            addAction(row, "Удалить и вернуть", () -> bg(p, "возвращаю…", () -> { Optimizer.uninstallAll(this, first); return 0; }, v -> { }));
+            addAction(row, "ОК", () -> bg(p, "возвращаю…", () -> { Optimizer.uninstallAll(this, first); return 0; }, v -> { }));
         });
     }
 
@@ -1399,13 +1407,6 @@ public class HomeActivity extends Activity {
         addAction(tr, "С телефона", this::openTransferPhone);
         section(p, "Перенос настроек", "Плитки, город, Home Assistant, фон — на другой ТВ.", tr);
 
-        LinearLayout back = new LinearLayout(this);
-        addAction(back, "Вернуть как было…", () -> {
-            if (Adb.known(this)) confirmUninstallAll();
-            else Toast.makeText(this, "Нужна «Оптимизация» → «Подключить». Или: Настройки ТВ → Приложения → Slauncher → Удалить",
-                    Toast.LENGTH_LONG).show();
-        });
-        section(p, "Вернуть как было", "Убрать Slauncher и все его изменения с телевизора.", back);
         if (!adb) p.count.setText("часть функций — после «Оптимизация → Подключить»");
         showPanel(p, first);
     }

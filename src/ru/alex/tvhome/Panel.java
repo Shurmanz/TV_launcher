@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 /** Матовая панель поверх главного экрана: заголовок, счётчик справа, подсказка и содержимое. */
@@ -49,7 +50,19 @@ final class Panel extends FrameLayout {
         body.setOrientation(LinearLayout.VERTICAL);
         body.setClipChildren(false);
         body.setClipToPadding(false);
-        card.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Прокрутка: длинные панели («Удобство» и др.) не влезали в экран, нижние разделы были недоступны пультом.
+        // ScrollView сам докручивает до элемента в фокусе; поля по краям — чтобы увеличенная в фокусе кнопка не обрезалась.
+        ScrollView scroll = new ScrollView(c);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setVerticalFadingEdgeEnabled(false);
+        scroll.setOverScrollMode(OVER_SCROLL_NEVER);
+        scroll.setClipToPadding(false);
+        int sp = Ui.dp(c, 8);
+        scroll.setPadding(sp, sp, sp, sp);
+        scroll.addView(body, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams scl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        scl.setMargins(-sp, -sp, -sp, -sp);
+        card.addView(scroll, scl);
 
         LayoutParams cl = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.CENTER_VERTICAL);
