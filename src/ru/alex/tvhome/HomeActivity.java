@@ -779,9 +779,9 @@ public class HomeActivity extends Activity {
         h.setText(head.toUpperCase(new Locale("ru")));
         col.addView(h);
         TextView t = infoLine(text);
-        t.setTextSize(15);
+        t.setTextSize(14);
         LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tl.topMargin = dp(4);
+        tl.topMargin = dp(2);
         col.addView(t, tl);
         row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (actions != null) {
@@ -790,12 +790,12 @@ public class HomeActivity extends Activity {
             row.addView(actions, al);
         }
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rl.topMargin = p.body.getChildCount() == 0 ? dp(4) : dp(14);
+        rl.topMargin = p.body.getChildCount() == 0 ? dp(2) : dp(8);
         if (p.body.getChildCount() > 0) {
             View sep = new View(this);
             sep.setBackgroundColor(0x1AFFFFFF);
             LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
-            sl.topMargin = dp(14);
+            sl.topMargin = dp(8);
             p.body.addView(sep, sl);
         }
         p.body.addView(row, rl);

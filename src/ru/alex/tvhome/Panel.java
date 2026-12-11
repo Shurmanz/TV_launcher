@@ -23,8 +23,8 @@ final class Panel extends FrameLayout {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(Ui.round(0xF21E1E21, Ui.dp(c, 28), Ui.dp(c, 1), 0x33FFFFFF));
-        card.setPadding(Ui.dp(c, 32), Ui.dp(c, 26), Ui.dp(c, 32), Ui.dp(c, 28));
-        card.setClipChildren(false);
+        card.setPadding(Ui.dp(c, 32), Ui.dp(c, 20), Ui.dp(c, 32), Ui.dp(c, 18));
+        card.setClipChildren(true); // иначе прокрученное содержимое рисуется поверх заголовка
         card.setClipToPadding(false);
         card.setElevation(Ui.dp(c, 24));
 
@@ -41,8 +41,8 @@ final class Panel extends FrameLayout {
         hint = Ui.text(c, 14, 400, 0xB3FFFFFF);
         hint.setText(hintText);
         LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hl.topMargin = Ui.dp(c, 8);
-        hl.bottomMargin = Ui.dp(c, 18);
+        hl.topMargin = Ui.dp(c, 6);
+        hl.bottomMargin = Ui.dp(c, 12);
         card.addView(hint, hl);
         if (hintText == null || hintText.isEmpty()) hint.setVisibility(GONE);
 
@@ -59,14 +59,15 @@ final class Panel extends FrameLayout {
         scroll.setClipToPadding(false);
         int sp = Ui.dp(c, 8);
         scroll.setPadding(sp, sp, sp, sp);
+        scroll.setClipChildren(true);
         scroll.addView(body, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams scl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        scl.setMargins(-sp, -sp, -sp, -sp);
+        scl.setMargins(-sp, 0, -sp, 0);
         card.addView(scroll, scl);
 
         LayoutParams cl = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.CENTER_VERTICAL);
-        cl.setMargins(Ui.dp(c, 56), Ui.dp(c, 40), Ui.dp(c, 56), Ui.dp(c, 40));
+        cl.setMargins(Ui.dp(c, 56), Ui.dp(c, 20), Ui.dp(c, 56), Ui.dp(c, 20));
         addView(card, cl);
     }
 
@@ -114,10 +115,10 @@ final class Panel extends FrameLayout {
 
     /** Кнопка-«таблетка» для ряда действий. */
     static TextView action(Context c, String text, Runnable r) {
-        TextView t = Ui.text(c, 15, 500, 0xFFFFFFFF);
+        TextView t = Ui.text(c, 14, 500, 0xFFFFFFFF);
         t.setShadowLayer(0, 0, 0, 0);
         t.setText(text);
-        t.setPadding(Ui.dp(c, 18), Ui.dp(c, 10), Ui.dp(c, 18), Ui.dp(c, 10));
+        t.setPadding(Ui.dp(c, 16), Ui.dp(c, 7), Ui.dp(c, 16), Ui.dp(c, 7));
         t.setFocusable(true);
         Ui.pill(t, false);
         t.setOnFocusChangeListener((v, has) -> {
